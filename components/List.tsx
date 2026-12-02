@@ -27,7 +27,13 @@ export default function List() {
         data={todos}
         keyExtractor={item => item.id}
         renderItem={({ item }) =>
-          <Item id={item.id} title={item.title} done={item.done} onClick={() => dispatch({type: 'TOGGLE_TODO', id: item.id})} />
+          <Item 
+            id={item.id} 
+            title={item.title} 
+            done={item.done} 
+            onClick={() => dispatch({type: 'TOGGLE_TODO', id: item.id})}
+            onDelete={() => dispatch({type: 'DELETE_TODO', id: item.id})}
+          />
         }
       />
     </View>
