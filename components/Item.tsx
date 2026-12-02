@@ -8,8 +8,6 @@ type TodoItemProps = TodoItem & {
 }
 
 export default function Item({ id, title, done, onClick, onDelete }: TodoItemProps) {
-  // line-through styling was very inconsistent for some reason, the line was not showing for some items even when done was true
-  // so used colors in addition to line-through to indicate when item is done
   return (
     <View style={[styles.container, done ? styles.done : styles.inProgress]}>
       <Pressable style={styles.pressable} onPress={() => onClick(id)}>
@@ -43,7 +41,9 @@ const styles = StyleSheet.create({
   },
   doneText: {
     fontSize: 25,
-    color: '#7c7c7c'
+    color: '#7c7c7c',
+    textDecorationLine: 'line-through',
+    textDecorationStyle: 'solid',
   },
   pressable: {
     flex: 1
